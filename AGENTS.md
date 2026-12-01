@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Attendance app
+- Attendance score rules live in src/lib/attendance.ts (tested in src/test/attendance.test.ts): holidays are excluded from the percentage. Why: single source for the score shown on every page.
+- App data is read/written from the browser via the Supabase client under RLS (owner-only policies); signed-in pages live under src/routes/_authenticated (ssr: false). Why: session lives in localStorage.
+- One mark per semester per day (unique semester_id,date), saved with upsert. Why: re-marking a day replaces it.
